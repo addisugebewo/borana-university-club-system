@@ -1,14 +1,21 @@
-/* Main Navbar */
+/* =================================
+   MAIN NAVBAR
+================================= */
+
 .navbar {
   width: 100%;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background-color: #14532D;
+  border-bottom: 3px solid #D4AF37;
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
-/* Navbar Container */
+/* =================================
+   NAVBAR CONTAINER
+================================= */
+
 .navbarContainer {
   max-width: 1280px;
   margin: 0 auto;
@@ -19,38 +26,53 @@
   align-items: center;
 }
 
-/* University Brand */
+/* =================================
+   UNIVERSITY BRAND
+================================= */
+
 .navbarBrand {
   display: flex;
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
-.brandIcon {
-  width: 48px;
-  height: 48px;
-  background-color: #14532d;
-  color: #ffffff;
-  border-radius: 10px;
+/* University Logo */
 
+.logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* University Name */
+
+.brandText {
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: center;
 }
 
 .brandText h2 {
-  color: #14532d;
+  color: #FFFFFF;
   font-size: 17px;
   font-weight: 800;
+  margin: 0;
+  line-height: 1.4;
 }
 
 .brandText span {
-  color: #64748b;
+  color: #D1FAE5;
   font-size: 11px;
+  margin-top: 3px;
 }
 
-/* Navigation Links */
+/* =================================
+   NAVIGATION LINKS
+================================= */
+
 .navLinks {
   display: flex;
   align-items: center;
@@ -59,7 +81,7 @@
 
 .navLinks > a {
   text-decoration: none;
-  color: #334155;
+  color: #FFFFFF;
   font-size: 14px;
   font-weight: 600;
   transition: color 0.3s ease;
@@ -67,10 +89,13 @@
 
 .navLinks > a:hover,
 .navLinks > a.activeLink {
-  color: #16a34a;
+  color: #FACC15;
 }
 
-/* Login and Register */
+/* =================================
+   LOGIN AND REGISTER BUTTONS
+================================= */
+
 .navAuth {
   display: flex;
   align-items: center;
@@ -78,34 +103,58 @@
 }
 
 .loginBtn {
-  color: #14532d !important;
+  color: #FFFFFF !important;
+}
+
+.loginBtn:hover {
+  color: #FACC15 !important;
 }
 
 .registerBtn {
-  background-color: #14532d;
-  color: #ffffff !important;
+  background-color: #FACC15;
+  color: #14532D !important;
   padding: 11px 18px;
   border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
 }
 
 .registerBtn:hover {
-  background-color: #166534;
+  background-color: #EAB308;
+  transform: translateY(-2px);
 }
 
-/* Mobile Menu Button */
+/* =================================
+   MOBILE MENU BUTTON
+================================= */
+
 .menuToggle {
   display: none;
   background: none;
   border: none;
-  color: #14532d;
+  color: #FFFFFF;
   cursor: pointer;
+  padding: 5px;
 }
 
-/* Responsive Design */
+/* =================================
+   TABLET AND MOBILE RESPONSIVENESS
+================================= */
+
 @media (max-width: 900px) {
+
+  .navbarContainer {
+    position: relative;
+  }
+
+  /* Show Mobile Menu Button */
+
   .menuToggle {
     display: block;
   }
+
+  /* Mobile Navigation Dropdown */
 
   .navLinks {
     display: none;
@@ -113,33 +162,70 @@
     position: absolute;
     top: 100%;
     left: 0;
-    width: 100%;
+    right: 0;
 
-    background-color: #ffffff;
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: #14532D;
     padding: 25px;
 
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
 
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
   }
+
+  /* Show Menu When Opened */
 
   .navLinks.active {
     display: flex;
   }
 
+  /* Mobile Navigation Links */
+
+  .navLinks > a {
+    color: #FFFFFF;
+    font-size: 15px;
+  }
+
+  .navLinks > a:hover,
+  .navLinks > a.activeLink {
+    color: #FACC15;
+  }
+
+  /* Mobile Authentication Buttons */
+
   .navAuth {
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
+    gap: 15px;
+  }
+
+  .registerBtn {
+    display: inline-block;
   }
 }
 
-/* Small Mobile Screens */
+/* =================================
+   SMALL MOBILE SCREENS
+================================= */
+
 @media (max-width: 480px) {
+
   .navbarContainer {
     padding: 12px 15px;
+  }
+
+  .navbarBrand {
+    gap: 8px;
+  }
+
+  .logo {
+    width: 43px;
+    height: 43px;
   }
 
   .brandText h2 {
@@ -150,8 +236,7 @@
     font-size: 9px;
   }
 
-  .brandIcon {
-    width: 40px;
-    height: 40px;
+  .navLinks {
+    padding: 20px 15px;
   }
 }

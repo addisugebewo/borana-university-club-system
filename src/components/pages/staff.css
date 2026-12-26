@@ -1,0 +1,60 @@
+.staff-page {
+  --green: #15803d;
+  --dark: #064e3b;
+    max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  overflow-x: auto;
+}
+.staff-page h1 {
+  color: var(--dark);
+  margin-bottom: 1.5rem;
+}
+.staff-page [role="status"] {
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 7px;
+  padding: 0.75rem 1rem;
+}
+.staff-page input,
+.staff-page textarea,
+.staff-page select {
+  font: inherit;
+  padding: 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  max-width: 100%;
+}
+.staff-page button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.staff-page button:hover {
+  background: var(--dark);
+}
+.staff-page table {
+  border-collapse: collapse;
+  background: #fff;
+  color: #1f2937;
+}
+.staff-page th {
+  background: #f0fdf4;
+  color: var(--dark);
+}
+.staff-page td {
+  border-bottom: 1px solid #e2e8f0;
+}
+.staff-page article {
+  background: #fff;
+  color: #1f2937;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}

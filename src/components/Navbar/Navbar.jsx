@@ -1,31 +1,52 @@
-import { Link, NavLink } from "react-router-dom";
-import { Menu, X, GraduationCap } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+
+import boranaLogo from "../../assets/boranaU-logo.png";
+import { getCurrentUser } from "../../services/api";
+import NotificationBell from "./NotificationBell.jsx";
+import UserMenu from "./UserMenu.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 import styles from "./Navbar.module.css";
+
+const linkClass = ({ isActive }) => (isActive ? styles.activeLink : "");
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggedOut, setLoggedOut] = useState(false);
+  const { pathname } = useLocation();
+  const closeMenu = () => setMenuOpen(false);
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  // Check again on every page change, such as after login or logout
+  useEffect(() => {
+    let active = true;
+    getCurrentUser()
+      .then((user) => active && setLoggedOut(!user))
+      .catch(() => active && setLoggedOut(true));
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   return (
     <header className={styles.navbar}>
       <div className={styles.navbarContainer}>
-        {/* University Logo and Name */}
         <Link to="/" className={styles.navbarBrand} onClick={closeMenu}>
-          <div className={styles.brandIcon}>
-            <GraduationCap size={30} />
-          </div>
-
+          <img
+            src={boranaLogo}
+            alt="Borana University Logo"
+            className={styles.logo}
+          />
           <div className={styles.brandText}>
             <h2>BORANA UNIVERSITY</h2>
-            <span>Student Club & Event Management</span>
+            <span>Student Club &amp; Event Management</span>
           </div>
         </Link>
 
-        {/* Mobile Menu Button */}
+        <NotificationBell />
+        <UserMenu />
+        <ThemeToggle />
+
         <button
           className={styles.menuToggle}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -35,63 +56,41 @@ function Navbar() {
           {menuOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
 
-        {/* Navigation Links */}
         <nav className={`${styles.navLinks} ${menuOpen ? styles.active : ""}`}>
-          <NavLink
-            to="/"
-            end
-            onClick={closeMenu}
-            className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          >
+          <NavLink to="/" end onClick={closeMenu} className={linkClass}>
             Home
           </NavLink>
-
-          <NavLink
-            to="/clubs"
-            onClick={closeMenu}
-            className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          >
+          <NavLink to="/clubs" onClick={closeMenu} className={linkClass}>
             Clubs
           </NavLink>
-
-          <NavLink
-            to="/events"
-            onClick={closeMenu}
-            className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          >
+          <NavLink to="/events" onClick={closeMenu} className={linkClass}>
             Events
           </NavLink>
-
           <NavLink
             to="/announcements"
             onClick={closeMenu}
-            className={({ isActive }) => (isActive ? styles.activeLink : "")}
+            className={linkClass}
           >
             Announcements
           </NavLink>
-
-          <NavLink
-            to="/about"
-            onClick={closeMenu}
-            className={({ isActive }) => (isActive ? styles.activeLink : "")}
-          >
+          <NavLink to="/about" onClick={closeMenu} className={linkClass}>
             About
           </NavLink>
 
-          {/* Authentication Buttons */}
-          <div className={styles.navAuth}>
-            <Link to="/login" className={styles.loginBtn} onClick={closeMenu}>
-              Login
-            </Link>
-
-            <Link
-              to="/register"
-              className={styles.registerBtn}
-              onClick={closeMenu}
-            >
-              Get Started
-            </Link>
-          </div>
+          {loggedOut && (
+            <div className={styles.navAuth}>
+              <Link to="/login" className={styles.loginBtn} onClick={closeMenu}>
+                Login
+              </Link>
+              <Link
+                to="/register"
+                className={styles.registerBtn}
+                onClick={closeMenu}
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
         </nav>
       </div>
     </header>

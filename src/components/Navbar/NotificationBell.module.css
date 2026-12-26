@@ -1,0 +1,33 @@
+.bell {
+  position: relative;
+  display: flex;
+  padding: 6px;
+  color: #ffffff;
+  order: 1;
+  margin-left: 18px;
+}
+.bell:hover { color: #facc15; }
+.bell ~ nav { margin-left: auto; }
+.badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .bell {
+    order: 0;
+    margin-left: auto;
+    margin-right: 8px;
+  }
+}

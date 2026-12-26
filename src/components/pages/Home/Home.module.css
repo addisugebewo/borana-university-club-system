@@ -1,10 +1,25 @@
+/* =================================
+   HOMEPAGE HERO SECTION
+================================= */
+
 .hero {
   min-height: 650px;
-  background: linear-gradient(135deg, #f0fdf4, #ffffff);
+  background: linear-gradient(
+    135deg,
+    #f0fdf4 0%,
+    #ffffff 50%,
+    #fefce8 100%
+  );
+
   display: flex;
   align-items: center;
-  padding: 70px 24px;
+  padding: 75px 24px;
+  overflow: hidden;
 }
+
+/* =================================
+   HERO CONTAINER
+================================= */
 
 .heroContainer {
   max-width: 1200px;
@@ -12,45 +27,76 @@
   margin: 0 auto;
 
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 60px;
+  gap: 65px;
 }
 
-/* Hero Content */
+/* =================================
+   HERO CONTENT
+================================= */
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+/* Welcome Badge */
 
 .heroBadge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
   background-color: #dcfce7;
-  color: #166534;
-  padding: 9px 16px;
+  color: #14532d;
+
+  padding: 10px 17px;
   border-radius: 30px;
+
   font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 22px;
+  font-weight: 700;
+
+  margin-bottom: 25px;
 }
 
+.heroBadge svg {
+  color: #b8860b;
+}
+
+/* Main Heading */
+
 .heroContent h1 {
-  font-size: 48px;
-  line-height: 1.2;
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.15;
+  font-weight: 800;
+
   color: #14532d;
-  margin-bottom: 22px;
+
+  margin: 0 0 24px;
+  letter-spacing: -1.5px;
 }
 
 .heroContent h1 span {
-  color: #16a34a;
   display: block;
+  color: #b8860b;
 }
+
+/* Description */
 
 .heroContent > p {
   font-size: 16px;
-  line-height: 1.8;
+  line-height: 1.9;
+
   color: #64748b;
-  max-width: 520px;
-  margin-bottom: 30px;
+
+  max-width: 540px;
+  margin-bottom: 32px;
 }
 
-/* Buttons */
+/* =================================
+   HERO BUTTONS
+================================= */
 
 .heroButtons {
   display: flex;
@@ -65,103 +111,264 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 22px;
+
+  padding: 15px 23px;
   border-radius: 8px;
+
   text-decoration: none;
   font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s;
+  font-weight: 700;
+
+  transition: all 0.3s ease;
 }
+
+/* Primary Button */
 
 .primaryButton {
   background-color: #14532d;
-  color: white;
+  color: #ffffff;
+
+  box-shadow: 0 6px 15px rgba(20, 83, 45, 0.18);
 }
 
 .primaryButton:hover {
   background-color: #166534;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(20, 83, 45, 0.2);
 }
 
+/* Secondary Button */
+
 .secondaryButton {
-  background-color: white;
+  background-color: #ffffff;
   color: #14532d;
+
   border: 1px solid #14532d;
 }
 
 .secondaryButton:hover {
-  background-color: #dcfce7;
+  background-color: #fef9c3;
+  border-color: #b8860b;
+  transform: translateY(-3px);
 }
 
-/* Hero Information */
+/* =================================
+   HERO INFORMATION
+================================= */
 
 .heroInfo {
   display: flex;
-  gap: 25px;
-  margin-top: 40px;
+  align-items: center;
+  gap: 22px;
+
+  margin-top: 42px;
   flex-wrap: wrap;
 }
 
-.heroInfo div {
+.infoItem {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+
   color: #475569;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-/* Hero Visual Cards */
+.infoItem svg {
+  color: #b8860b;
+}
+
+/* =================================
+   HERO VISUAL SECTION
+================================= */
 
 .heroVisual {
+  position: relative;
+
   display: flex;
   flex-direction: column;
   gap: 22px;
+
+  padding: 25px 10px;
 }
+
+/* Decorative Circle */
+
+.visualDecoration {
+  position: absolute;
+
+  width: 280px;
+  height: 280px;
+
+  background-color: rgba(250, 204, 21, 0.13);
+  border-radius: 50%;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+  z-index: 0;
+}
+
+/* =================================
+   VISUAL CARDS
+================================= */
 
 .visualCard {
-  background-color: white;
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  background-color: #ffffff;
+
   padding: 30px;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
-  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+
+  border: 1px solid #e2e8f0;
+
+  box-shadow: 0 12px 35px rgba(20, 83, 45, 0.08);
+
+  transition: all 0.3s ease;
 }
 
-.visualCard svg {
-  color: #16a34a;
-  margin-bottom: 15px;
+.visualCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(20, 83, 45, 0.13);
 }
 
-.visualCard h2 {
+/* Card Icons */
+
+.cardIcon {
+  min-width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #dcfce7;
+  color: #14532d;
+
+  border-radius: 12px;
+}
+
+/* Event Card Icon */
+
+.eventCard .cardIcon {
+  background-color: #fef9c3;
+  color: #a16207;
+}
+
+/* Card Content */
+
+.cardContent {
+  flex: 1;
+}
+
+.cardLabel {
+  display: block;
+
+  color: #b8860b;
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.cardContent h2 {
   color: #14532d;
   font-size: 21px;
-  margin-bottom: 10px;
+  font-weight: 800;
+
+  margin: 0 0 10px;
 }
 
-.visualCard p {
+.cardContent p {
   color: #64748b;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.7;
+
+  margin: 0 0 15px;
 }
 
-/* Responsive Design */
+/* Card Links */
 
-@media (max-width: 768px) {
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #166534;
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cardLink:hover {
+  color: #b8860b;
+  gap: 12px;
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media (max-width: 900px) {
+
   .hero {
-    padding: 50px 20px;
+    padding: 60px 25px;
   }
 
   .heroContainer {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 45px;
+  }
+
+  .heroContent {
+    max-width: 700px;
+  }
+
+  .heroContent h1 {
+    font-size: 46px;
+  }
+
+  .heroVisual {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+  .hero {
+    min-height: auto;
+    padding: 45px 18px;
+  }
+
+  .heroContainer {
+    gap: 35px;
   }
 
   .heroContent h1 {
     font-size: 36px;
+    letter-spacing: -0.8px;
   }
-}
 
-@media (max-width: 480px) {
-  .heroContent h1 {
-    font-size: 30px;
+  .heroContent > p {
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .heroButtons {
@@ -172,10 +379,177 @@
   .primaryButton,
   .secondaryButton {
     width: 100%;
+    box-sizing: border-box;
+  }
+
+  .heroInfo {
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .infoItem {
+    font-size: 11px;
+  }
+
+  .visualCard {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .cardIcon {
+    min-width: 45px;
+    height: 45px;
+  }
+
+  .cardIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cardContent h2 {
+    font-size: 18px;
+  }
+
+  .cardContent p {
+    font-size: 12px;
+  }
+}
+
+/* =================================
+   EXTRA SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+
+  .heroContent h1 {
+    font-size: 30px;
+  }
+
+  .visualCard {
+    flex-direction: column;
   }
 
   .heroInfo {
     flex-direction: column;
-    gap: 15px;
+    align-items: flex-start;
+  }
+}
+/* =================================
+   UNIVERSITY STATISTICS
+================================= */
+
+.statistics {
+  padding: 80px 24px;
+  background-color: #14532D;
+}
+
+.statisticsContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.statisticsHeading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.statisticsHeading > span {
+  color: #FACC15;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.statisticsHeading h2 {
+  color: #FFFFFF;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.statisticsHeading p {
+  color: #D1FAE5;
+  font-size: 14px;
+}
+
+.statisticsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.statCard {
+  background-color: #FFFFFF;
+  padding: 30px 20px;
+  text-align: center;
+  border-radius: 14px;
+  transition: transform 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-7px);
+}
+
+.statIcon {
+  width: 58px;
+  height: 58px;
+  background-color: #DCFCE7;
+  color: #14532D;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 15px;
+}
+
+.statCard h3 {
+  color: #14532D;
+  font-size: 35px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.statCard p {
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .statisticsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .statistics {
+    padding: 55px 18px;
+  }
+
+  .statisticsHeading h2 {
+    font-size: 25px;
+  }
+
+  .statisticsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .statCard {
+    padding: 22px 12px;
+  }
+
+  .statCard h3 {
+    font-size: 28px;
+  }
+
+  .statCard p {
+    font-size: 12px;
   }
 }

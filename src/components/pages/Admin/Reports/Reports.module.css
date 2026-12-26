@@ -1,0 +1,24 @@
+.page { max-width: 1000px; margin: 0 auto; padding: 40px 20px; color: #334155; }
+.page h1,
+.page h2 { color: #064e3b; }
+.page button {
+  background: #15803d; color: white; border: none; padding: 10px 16px;
+  border-radius: 7px; cursor: pointer;
+}
+.page button:hover { background: #064e3b; }
+.cardHeader { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 24px 0; }
+.stat,
+.card { background: white; border-radius: 12px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05); }
+.stat { padding: 18px; border-top: 4px solid #15803d; display: flex; flex-direction: column; }
+.stat strong { font-size: 30px; color: #064e3b; }
+.card { padding: 22px; margin-bottom: 24px; }
+.scroll { overflow-x: auto; }
+.card table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.card th,
+.card td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.card th { background: #f0fdf4; color: #064e3b; }
+@media print {
+  header,
+  .page button { display: none !important; }
+}

@@ -1,0 +1,85 @@
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 70vh;
+}
+.page h1 {
+  color: #064e3b;
+  margin-bottom: 8px;
+}
+.intro {
+  color: #64748b;
+  margin-bottom: 24px;
+}
+.message {
+  background: #dcfce7;
+  color: #166534;
+  padding: 14px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  background: white;
+  color: #334155;
+  padding: 22px;
+  border-radius: 12px;
+  border-top: 4px solid #15803d;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+.card h2 {
+  color: #064e3b;
+  font-size: 18px;
+  margin: 0;
+}
+.assigned,
+.vacant {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.assigned {
+  background: #d1fae5;
+  color: #065f46;
+}
+.vacant {
+  background: #fef3c7;
+  color: #92400e;
+}
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  font-weight: 600;
+}
+.card select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  background: white;
+  color: #1f2937;
+}
+.card select:focus {
+  outline: 2px solid #15803d;
+}
+.card button {
+  background: #475569;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+}

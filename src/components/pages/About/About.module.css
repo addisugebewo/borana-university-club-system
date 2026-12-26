@@ -1,0 +1,73 @@
+.aboutPage {
+  color: #243047;
+  padding-bottom: 60px;
+}
+
+.hero {
+  background: #064e3b;
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero span {
+  color: #facc15;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.section {
+  max-width: 1100px;
+  margin: 55px auto;
+  padding: 0 20px;
+}
+
+.section h2 {
+  color: #065f46;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.section p {
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  padding: 25px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.card h3 {
+  color: #065f46;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
