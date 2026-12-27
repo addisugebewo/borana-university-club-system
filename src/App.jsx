@@ -25,6 +25,7 @@ import Reports from "./components/pages/Admin/Reports/Reports.jsx";
 import EventApprovals from "./components/pages/Admin/EventApprovals/EventApprovals.jsx";
 import ActivityLog from "./components/pages/Admin/ActivityLog/ActivityLog.jsx";
 import StaffDashboard from "./components/pages/Admin/StaffDashboard/StaffDashboard.jsx";
+import AiAssistant from "./components/AiAssistant/AiAssistant.jsx";
 
 const group = (name, roles) => <ProtectedRoute key={name} roles={roles} />;
 const page = (path, Component) => (
@@ -35,6 +36,8 @@ function App() {
   return (
     <PublicLayout>
       <Routes>
+        \
+        <Route path="*" element={<h1>404 Not Found</h1>} />
         {page("/", Home)}
         {page("/clubs", Clubs)}
         {page("/events", Events)}
@@ -42,13 +45,11 @@ function App() {
         {page("/announcements", Announcements)}
         {page("/login", Login)}
         {page("/register", Register)}
-
         <Route element={group("student", ["student"])}>
           {page("/student-dashboard", StudentDashboard)}
           {page("/president", PresidentDashboard)}
           {page("/president/events", ProposeEvent)}
         </Route>
-
         <Route element={group("admin", ["admin"])}>
           {page("/admin", AdminDashboard)}
           {page("/admin/clubs", ManageClubs)}
@@ -57,20 +58,21 @@ function App() {
           {page("/admin/users", ManageUsers)}
           {page("/admin/activity", ActivityLog)}
         </Route>
-
         <Route element={group("staff", ["admin", "student_affairs"])}>
           {page("/staff", StaffDashboard)}
           {page("/admin/announcements", ManageAnnouncements)}
           {page("/admin/reports", Reports)}
           {page("/admin/approvals", EventApprovals)}
         </Route>
-
         <Route element={group("all", ["student", "admin", "student_affairs"])}>
           {page("/applications", ReviewApplications)}
           {page("/notifications", Notifications)}
           {page("/profile", Profile)}
         </Route>
       </Routes>
+
+      {/* Outside <Routes> so it floats on every page */}
+      <AiAssistant />
     </PublicLayout>
   );
 }
