@@ -1,57 +1,186 @@
-.theme-toggle {
-  display: flex;
-  background: none;
-  border: none;
-  color: #ffffff;
-  cursor: pointer;
-  padding: 6px;
+/* ==========================================
+   BORANA UNIVERSITY THEME
+   Colors: Forest Green, Gold and White
+========================================== */
+
+/* ---------- LIGHT MODE ---------- */
+
+:root {
+  color-scheme: light;
+
+  --primary-green: #14532d;
+  --secondary-green: #15803d;
+  --university-gold: #d4af37;
+
+  --page-background: #f8faf9;
+  --card-background: #ffffff;
+  --text-primary: #1f2937;
+  --text-secondary: #64748b;
+  --border-color: #e2e8f0;
 }
-.theme-toggle:hover { color: #facc15; }
 
-/* Dark theme. The [class*=...] rules match your CSS module class names. */
-:root[data-theme="dark"] { color-scheme: dark; }
+/* ---------- DARK MODE ---------- */
 
-[data-theme="dark"] body,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary-green: #86c99b;
+  --secondary-green: #4ade80;
+  --university-gold: #e7c65a;
+
+  --page-background: #101c16;
+  --card-background: #1b2b22;
+  --text-primary: #f1f5f2;
+  --text-secondary: #c1cec5;
+  --border-color: #354b3d;
+}
+
+/* ---------- GENERAL PAGE ---------- */
+
+[data-theme="dark"] body {
+  background-color: var(--page-background) !important;
+  color: var(--text-primary) !important;
+}
+
 [data-theme="dark"] main,
 [data-theme="dark"] [class*="page" i]:not([class*="header" i]) {
-  background: #0f1a14 !important;
-  color: #e5e7eb !important;
+  background-color: var(--page-background) !important;
+  color: var(--text-primary) !important;
 }
-[data-theme="dark"] :is([class*="card" i], [class*="formSection" i], [class*="eventSection" i],
-  [class*="stat_" i], .staff-page article):not([class*="header" i], [class*="icon" i]) {
-  background: #1b2a21 !important;
-  color: #e5e7eb !important;
-  border-color: #2f4a3a;
+
+/* ---------- CARDS AND SECTIONS ---------- */
+
+[data-theme="dark"]
+  :is(
+    [class*="card" i],
+    [class*="formSection" i],
+    [class*="eventSection" i],
+    [class*="stat_" i],
+    .staff-page article
+  ):not([class*="header" i], [class*="icon" i]) {
+  background-color: var(--card-background) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
 }
-[data-theme="dark"] main :is(h1, h2, h3, label, strong),
-[data-theme="dark"] [class*="page" i] :is(h1, h2, h3, label, strong) {
-  color: #a7f3d0 !important;
+
+/* ---------- HEADINGS ---------- */
+
+[data-theme="dark"] :is(h1, h2, h3, h4, label, strong) {
+  color: #a7e6b9 !important;
 }
-[data-theme="dark"] main :is(p, small, td),
-[data-theme="dark"] [class*="page" i] :is(p, small, td) {
-  color: #d1d5db !important;
+
+/* ---------- TEXT ---------- */
+
+[data-theme="dark"] :is(p, small, td, span) {
+  color: var(--text-secondary);
 }
+
+/* ---------- INPUTS AND FORMS ---------- */
+
 [data-theme="dark"] :is(input, textarea, select) {
-  background: #13221a !important;
-  color: #f3f4f6 !important;
-  border-color: #3b5b48 !important;
+  background-color: #14231a !important;
+  color: #f1f5f2 !important;
+  border: 1px solid #46624f !important;
 }
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #a5b6aa !important;
+}
+
+/* ---------- TABLES ---------- */
+
 [data-theme="dark"] th {
-  background: #14532d !important;
+  background-color: #245b38 !important;
   color: #ffffff !important;
 }
-/* floating button */
+
+[data-theme="dark"] td {
+  border-color: var(--border-color) !important;
+}
+
+/* ---------- BUTTONS ---------- */
+
+[data-theme="dark"] button {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] button:hover {
+  filter: brightness(1.12);
+}
+
+/* ---------- LINKS ---------- */
+
+[data-theme="dark"] a {
+  color: #86d9a0;
+}
+
+[data-theme="dark"] a:hover {
+  color: var(--university-gold);
+}
+
+/* ---------- THEME TOGGLE BUTTON ---------- */
+
 .theme-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1100;
-  width: 48px;
-  height: 48px;
+  position: fixed !important;
+
+  left: 20px !important;
+  bottom: 20px !important;
+
+  right: auto !important;
+  top: auto !important;
+
+  z-index: 1200;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  background: #15803d;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 6px;
+
+  background-color: #14532d;
+  color: #ffffff;
+
   border: 2px solid #d4af37;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  transition: all 0.25s ease;
+}
+
+.theme-toggle:hover {
+  background-color: #15803d;
+  color: #facc15;
+  transform: translateY(-3px);
+}
+
+/* ---------- DARK MODE TOGGLE ---------- */
+
+[data-theme="dark"] .theme-toggle {
+  background-color: #e7c65a;
+  color: #14231a;
+  border-color: #ffffff;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background-color: #facc15;
+  color: #14532d;
+}
+
+/* ---------- MOBILE RESPONSIVENESS ---------- */
+
+@media (max-width: 600px) {
+  .theme-toggle {
+    left: 14px !important;
+    bottom: 14px !important;
+
+    width: 44px;
+    height: 44px;
+  }
 }
